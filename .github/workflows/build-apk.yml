@@ -19,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name:       - name: Fix and validate manifest XML
+      - name: Validate manifest XML
         run: |
           python - <<'PY'
           import xml.etree.ElementTree as ET
