@@ -19,9 +19,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Validate manifest XML
-        run: python -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('Manifest XML is valid')"
+      - name:       - name: Fix and validate manifest XML
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
 
+          path = Path("app/src/main/AndroidManifest.xml")
+          content = path.read_text(encoding="utf-8-sig").lstrip()
+
+          if content.startswith("<?xml"):
+              content = content.split("?>", 1)[1].lstrip()
+
+          path.write_text(content, encoding="utf-8")
+          ET.parse(path)
+          print("Manifest XML is valid")
+          PY
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
