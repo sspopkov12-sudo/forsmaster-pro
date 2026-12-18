@@ -1,4 +1,3 @@
-
 name: Build Forsmaster PRO APK
 
 on:
@@ -20,11 +19,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Validate manifest XML
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('Manifest XML is valid')"
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
